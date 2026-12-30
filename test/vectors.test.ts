@@ -1,6 +1,10 @@
 /** Conformance with the vectors published by the protocol specification. */
 
 import { describe, expect, it, test } from 'vitest';
+import addressing from '../spec/vectors/addressing.json' with { type: 'json' };
+import encoding from '../spec/vectors/encoding.json' with { type: 'json' };
+import pacing from '../spec/vectors/pacing.json' with { type: 'json' };
+import parsing from '../spec/vectors/parsing.json' with { type: 'json' };
 import {
   DEFAULT_PACING,
   decodeFrame,
@@ -13,10 +17,6 @@ import {
   splitFrame,
 } from '../src/index.ts';
 import { Pacer } from '../src/pacing.ts';
-import addressing from './vectors/addressing.json' with { type: 'json' };
-import encoding from './vectors/encoding.json' with { type: 'json' };
-import pacing from './vectors/pacing.json' with { type: 'json' };
-import parsing from './vectors/parsing.json' with { type: 'json' };
 
 describe('addressing', () => {
   test.each(Object.entries(addressing.grids))('%s', (name, { positions }) => {

@@ -3,5 +3,6 @@
   "entryPoints": ["src/index.ts", "src/web.ts"],
   "out": "site",
   "excludePrivate": true,
+  "sourceLinkTemplate": "https://github.com/ArcaneDiver/moonboard-ble-js/blob/{gitRevision}/{path}#L{line}",
   "treatWarningsAsErrors": true
 }

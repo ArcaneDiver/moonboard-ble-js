@@ -12,6 +12,8 @@ comes first, and the libraries follow it.
 You need Node.js 24 or later and [pnpm](https://pnpm.io/). You do not need a MoonBoard.
 
 ```console
+git clone --recurse-submodules https://github.com/ArcaneDiver/moonboard-ble-js
+cd moonboard-ble-js
 pnpm install
 pnpm test           # run the tests
 pnpm typecheck      # check the types
@@ -24,9 +26,16 @@ pnpm build:docs     # build the API reference in site/
 To try the example page, run `pnpm build`, serve the repository with any static file server, and open
 `examples/` from `localhost`.
 
-Coverage must stay at 100%. The tests in `test/vectors.test.ts` use files copied from the
-specification: do not edit them here. To move to a new version of the specification, run
-`node scripts/update-vectors.ts vX.Y.Z`.
+Coverage must stay at 100%.
+
+The specification is a git submodule in `spec/`, and its test vectors are part of the tests. If
+that directory is empty, run `git submodule update --init`. To move to a new version:
+
+```console
+git -C spec fetch --tags
+git -C spec checkout vX.Y.Z
+git add spec
+```
 
 ## Pull requests
 
