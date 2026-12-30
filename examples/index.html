@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>moonboard-ble example</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem auto;
+        max-width: 30rem;
+        padding: 0 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>moonboard-ble</h1>
+    <button id="connect" type="button">Connect</button>
+    <button id="show" type="button" disabled>Show a problem</button>
+    <button id="animate" type="button" disabled>Animate</button>
+    <button id="clear" type="button" disabled>Clear</button>
+    <button id="disconnect" type="button" disabled>Disconnect</button>
+    <p id="status" role="status">Not connected.</p>
+
+    <script type="module">
+      // In your project: from 'moonboard-ble' and 'moonboard-ble/web'.
+      import { end, move, start } from '../dist/index.js';
+      import { connect } from '../dist/web.js';
+
+      const button = (id) => document.getElementById(id);
+      const actions = ['show', 'animate', 'clear', 'disconnect'];
+      let board;
+
+      function update(message) {
+        button('status').textContent = message;
+        button('connect').disabled = board?.connected ?? false;
+        for (const id of actions) button(id).disabled = !board?.connected;
+      }
+
+      function onClick(id, action) {
+        button(id).addEventListener('click', async () => {
+          try {
+            await action();
+          } catch (error) {
+            update(error.message);
+          }
+        });
+      }
+
+      onClick('connect', async () => {
+        board = await connect();
+        board.closed.then(() => update('Not connected.'));
+        update('Connected.');
+      });
+      onClick('show', () =>
+        board.show([start('F5'), move('D9'), move('G11'), move('E14'), end('H18')]),
+      );
+      onClick('animate', async () => {
+        for (let row = 1; row <= 18; row++) {
+          await board.show([...'ABCDEFGHIJK'].map((column) => move(`${column}${row}`)));
+        }
+        await board.clear();
+      });
+      onClick('clear', () => board.clear());
+      onClick('disconnect', () => board.disconnect());
+    </script>
+  </body>
+</html>

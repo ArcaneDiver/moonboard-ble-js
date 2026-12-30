@@ -1,0 +1,54 @@
+{
+  "name": "moonboard-ble",
+  "version": "0.1.0",
+  "description": "Light up a MoonBoard LED system over Bluetooth Low Energy",
+  "keywords": ["moonboard", "climbing", "bouldering", "bluetooth", "ble", "web-bluetooth", "led"],
+  "homepage": "https://github.com/ArcaneDiver/moonboard-ble-js#readme",
+  "bugs": "https://github.com/ArcaneDiver/moonboard-ble-js/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArcaneDiver/moonboard-ble-js.git"
+  },
+  "license": "MIT",
+  "author": "Michele Della Mea",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./web": "./dist/web.js",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "CHANGELOG.md"],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check": "biome check",
+    "fix": "biome check --write",
+    "typecheck": "tsc",
+    "test": "vitest run --coverage",
+    "test:package": "node scripts/test-package.ts",
+    "build:docs": "typedoc",
+    "prepublishOnly": "tsdown"
+  },
+  "dependencies": {
+    "@types/web-bluetooth": "^0.0.22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.13",
+    "typedoc": "^0.28.20",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.5.1"
+}
