@@ -58,10 +58,12 @@ By contributing you agree to license your work under the [MIT license](LICENSE) 
 The release workflow uses [trusted publishing][trusted], so there is no token to store. It needs a
 one-time setup:
 
-- on npm, a trusted publisher for this repository with workflow `release.yml` and environment `npm`.
-  npm documents this only for packages that already exist, so publish the first version by hand
-  with `pnpm publish`;
+- on npm, a trusted publisher for this repository with workflow `release.yml` and environment `npm`,
+  allowed to stage. Create it shortly before a release, because it has to be used within two days:
+  `npm trust github moonboard-ble --repo ArcaneDiver/moonboard-ble-js --file release.yml --env npm
+  --allow-stage-publish`. npm only accepts it for a package that exists, which is why 0.1.0 was
+  published by hand;
 - on GitHub, an environment named `npm` with a required reviewer, and Pages set to deploy from GitHub
-  Actions.
+  Actions. The `github-pages` environment has to allow tags named `v*`.
 
 [trusted]: https://docs.npmjs.com/trusted-publishers

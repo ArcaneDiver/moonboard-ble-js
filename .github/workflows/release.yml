@@ -37,7 +37,14 @@ jobs:
       - run: pnpm build
       - run: pnpm test:package
       # A maintainer has to approve the staged version on npm before anyone can install it.
-      - run: pnpm stage publish --no-git-checks
+      - name: Stage, unless this version is already on npm
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if curl -sf "https://registry.npmjs.org/moonboard-ble/$version" > /dev/null; then
+            echo "$version is already on npm"
+          else
+            pnpm stage publish --no-git-checks
+          fi
 
   github-release:
     name: GitHub release
